@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Shadcn/UI colors */
+  --color-background: #FDF5E6;
+  --color-foreground: #2C3E50;
+
+  --color-card: #FFFFFF;
+  --color-card-foreground: #2C3E50;
+
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #2C3E50;
+
+  --color-primary: #B8860B;
+  --color-primary-foreground: #FFFFFF;
+
+  --color-secondary: #FDF5E6;
+  --color-secondary-foreground: #2C3E50;
+
+  --color-muted: #FDF5E6;
+  --color-muted-foreground: #888888;
+
+  --color-accent: #FDF5E6;
+  --color-accent-foreground: #2C3E50;
+
+  --color-destructive: #8B1538;
+  --color-destructive-foreground: #FFFFFF;
+
+  --color-border: #E5E5E5;
+  --color-input: #E5E5E5;
+  --color-ring: #B8860B;
+
+  --color-chart-1: #e67e22;
+  --color-chart-2: #2d8659;
+  --color-chart-3: #1e3a5f;
+  --color-chart-4: #f1c40f;
+  --color-chart-5: #e74c3c;
+
+  --color-sidebar: #FDF5E6;
+  --color-sidebar-foreground: #2C3E50;
+  --color-sidebar-primary: #B8860B;
+  --color-sidebar-primary-foreground: #FFFFFF;
+  --color-sidebar-accent: #FDF5E6;
+  --color-sidebar-accent-foreground: #2C3E50;
+  --color-sidebar-border: #E5E5E5;
+  --color-sidebar-ring: #B8860B;
+
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  /* Additional design system colors */
+  --color-brand-gold: #B8860B;
+  --color-deep-navy: #2C3E50;
+  --color-burgundy-red: #8B1538;
+  --color-warm-cream: #FDF5E6;
+  --color-pure-white: #FFFFFF;
+  --color-soft-gray: #888888;
+  --color-orange-accent: #FF8C00;
+
+  /* Typography */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+}
+
+@layer utilities {
+  body {
+    font-family: var(--font-body);
+  }
+}
+
+@layer base {
+  :root {
+    --background: var(--color-warm-cream);
+    --foreground: var(--color-deep-navy);
+    --card: var(--color-pure-white);
+    --card-foreground: var(--color-deep-navy);
+    --popover: var(--color-pure-white);
+    --popover-foreground: var(--color-deep-navy);
+    --primary: var(--color-brand-gold);
+    --primary-foreground: var(--color-pure-white);
+    --secondary: var(--color-warm-cream);
+    --secondary-foreground: var(--color-deep-navy);
+    --muted: var(--color-warm-cream);
+    --muted-foreground: var(--color-soft-gray);
+    --accent: var(--color-warm-cream);
+    --accent-foreground: var(--color-deep-navy);
+    --destructive: var(--color-burgundy-red);
+    --destructive-foreground: var(--color-pure-white);
+    --border: var(--color-border);
+    --input: var(--color-border);
+    --ring: var(--color-brand-gold);
+    --chart-1: #e67e22;
+    --chart-2: #2d8659;
+    --chart-3: #1e3a5f;
+    --chart-4: #f1c40f;
+    --chart-5: #e74c3c;
+    --radius: 0.5rem;
+    --sidebar-background: var(--color-warm-cream);
+    --sidebar-foreground: var(--color-deep-navy);
+    --sidebar-primary: var(--color-brand-gold);
+    --sidebar-primary-foreground: var(--color-pure-white);
+    --sidebar-accent: var(--color-warm-cream);
+    --sidebar-accent-foreground: var(--color-deep-navy);
+    --sidebar-border: var(--color-border);
+    --sidebar-ring: var(--color-brand-gold);
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--foreground);
+  }
+
+  h1 {
+    font-size: 48px;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: 36px;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .text-sm {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .text-price {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .text-button {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Hide Next.js error overlay portal */
+nextjs-portal {
+  display: none !important;
+}
